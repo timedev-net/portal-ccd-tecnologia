@@ -1,0 +1,123 @@
+---
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import Logo from '../components/Logo.astro';
+import { nav, contato } from '../data/site';
+const { title, description, current } = Astro.props;
+const fullTitle = title === 'Início' ? 'CCD Tecnologia: tecnologia que move negócios' : `${title} · CCD Tecnologia`;
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="claude:search" content="Protótipo do novo site institucional da CCD Tecnologia, empresa de software, feito em Astro com uma identidade visual provisória. Tem páginas de início, soluções, sobre e contato, com fundo claro, faixas em verde escuro e quase preto e destaques em âmbar. É uma prévia de rebranding de site corporativo." />
+  <meta name="description" content={description} />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="proto">Protótipo · identidade visual e textos provisórios para revisão</div>
+  <header class="top">
+    <div class="wrap bar">
+      <a href="index.html" class="home" aria-label="CCD Tecnologia, início"><Logo height={44} /></a>
+      <nav aria-label="Principal">
+        {nav.map(n => <a href={n.href} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn sm" href="contato.html">Fale conosco</a>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="foot">
+    <div class="wrap fgrid">
+      <div>
+        <Logo variant="dark" height={44} />
+        <p class="muted">Software, automação e dados para empresas que querem crescer com tecnologia. Sede em {contato.cidade}. {contato.atendimento}.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        {nav.map(n => <a href={n.href}>{n.label}</a>)}
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href={contato.whatsapp}>WhatsApp {contato.telefone}</a>
+        <span>Telefone {contato.telefone}</span>
+        <a href={`mailto:${contato.email}`}>{contato.email}</a>
+        <span>{contato.cidade}</span>
+      </div>
+    </div>
+    <div class="wrap copy">© 2026 CCD Tecnologia · {contato.cidade}</div>
+  </footer>
+</body>
+</html>
+<style is:global>
+  :root{
+    color-scheme:light dark;
+    /* Paleta da proposta de rebranding: Noite, Papel, Circuito, Circuito escuro, Âmbar, Grafite */
+    --noite:#0b1310;
+    --papel:#f4f3ee;
+    --circuito:#3ddc84;
+    --circuito-escuro:#0e7a4a;
+    --ambar:#ffb547;
+    --grafite:#5b6660;
+    --bg:light-dark(var(--papel),var(--noite));
+    --card:light-dark(#ffffff,#141e1a);
+    --ink:light-dark(var(--noite),var(--papel));
+    --muted:light-dark(#4a5550,#a7b4ad);
+    --line:light-dark(#d9dcd6,#24302b);
+    --green:light-dark(var(--circuito-escuro),#0c5f3a);
+    --mark:light-dark(var(--circuito-escuro),var(--circuito));
+    --head:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  :root[data-theme=light]{color-scheme:light}
+  :root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--body);overflow-x:clip}
+  a{color:inherit}
+  h1,h2,h3,h4{font-family:var(--head);line-height:1.05;letter-spacing:-.02em;margin:0 0 .5em}
+  h1{font-size:clamp(38px,6vw,64px);font-weight:700}
+  h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+  h3{font-size:21px;font-weight:600;line-height:1.2}
+  p{margin:0 0 1em;max-width:62ch}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  .muted{color:var(--muted)}
+  .proto{background:var(--ambar);color:var(--noite);text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+  .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
+  .home{text-decoration:none}
+  .top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .top nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;color:var(--muted)}
+  .top nav a:hover{color:var(--ink)}
+  .top nav a[aria-current]{color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font:600 16px var(--body);cursor:pointer;background:var(--ambar);color:var(--noite)}
+  .btn:hover{filter:brightness(1.05)}
+  .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+  .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+  .band{padding:clamp(56px,8vw,104px) 0}
+  .band.green{background:var(--green);color:#fff}
+  .band.green .muted{color:#cfe9db}
+  .band.green .kicker{color:var(--ambar)}
+  .band.ink{background:var(--noite);color:var(--papel)}
+  .band.ink .muted{color:#a7b4ad}
+  .band.ink .kicker{color:var(--circuito)}
+  .kicker{font-family:var(--head);font-weight:500;color:var(--mark);margin-bottom:12px;display:block}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .card p{color:var(--muted);margin:0}
+  .foot{background:var(--noite);color:var(--papel);padding:56px 0 28px}
+  .foot .muted{color:#a7b4ad;margin-top:14px}
+  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+  .fgrid h4{font-size:15px;color:#a7b4ad;font-weight:500}
+  .fgrid a,.fgrid span{display:block;text-decoration:none;padding:4px 0}
+  .fgrid a:hover{color:var(--circuito)}
+  .copy{border-top:1px solid #24302b;margin-top:40px;padding-top:20px;font-size:14px;color:#a7b4ad}
+  @media(max-width:760px){.fgrid{grid-template-columns:1fr}.top nav{order:3;margin:0 0 8px;width:100%}.top .btn{margin-left:auto}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>

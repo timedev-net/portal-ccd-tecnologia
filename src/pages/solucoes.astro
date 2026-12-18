@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { solucoes } from '../data/site';
+---
+<Base title="Soluções" current="Soluções" description="Software sob medida, apps, automações, IA, integrações, dados, cloud e presença digital.">
+  <section class="band green head">
+    <div class="wrap">
+      <span class="kicker">Soluções</span>
+      <h1>Tudo o que a sua operação precisa para rodar com tecnologia.</h1>
+      <p class="muted">Oito frentes que se combinam: começamos pela que resolve o problema mais caro hoje e conectamos o resto no seu ritmo.</p>
+      <nav class="jump" aria-label="Soluções">
+        {solucoes.map(s => <a href={`#${s.id}`}>{s.titulo}</a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap list">
+      {solucoes.map(s => (
+        <article id={s.id} class="row">
+          <h2>{s.titulo}</h2>
+          <div>
+            <p class="lead">{s.resumo}</p>
+            <ul>{s.itens.map(i => <li>{i}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="band ink">
+    <div class="wrap endcta">
+      <h2>Não sabe por onde começar?</h2>
+      <p class="muted">O diagnóstico estratégico mostra onde a tecnologia traz mais retorno primeiro.</p>
+      <a class="btn" href="contato.html">Pedir diagnóstico</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .head h1{max-width:18ch}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .jump a{text-decoration:none;padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);font-weight:500;font-size:15px}
+  .jump a:hover{background:var(--papel);color:var(--noite)}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;padding:40px 0;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0;padding-top:0}
+  .row h2{font-size:clamp(26px,3vw,36px)}
+  .lead{font-size:19px}
+  ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+  .endcta{display:flex;flex-direction:column;align-items:flex-start}
+  @media(max-width:720px){.row{grid-template-columns:1fr;gap:8px}}
+</style>

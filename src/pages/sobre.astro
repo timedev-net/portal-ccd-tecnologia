@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { processo } from '../data/site';
+const pilares = [
+  { t: 'Visão de negócio', d: 'Cada projeto começa pelo resultado que a empresa precisa, não pela ferramenta da moda.' },
+  { t: 'Design', d: 'Sistemas que as pessoas entendem na primeira vez e gostam de usar todo dia.' },
+  { t: 'Engenharia', d: 'Código bem construído, seguro e pronto para crescer junto com a operação.' },
+];
+---
+<Base title="Sobre" current="Sobre" description="A CCD Tecnologia une visão de negócio, design e engenharia para criar tecnologia que move empresas.">
+  <section class="band">
+    <div class="wrap intro">
+      <div>
+        <span class="kicker">Sobre a CCD</span>
+        <h1>Ferramentas que resolvem problemas reais.</h1>
+      </div>
+      <div>
+      <p class="muted big">A CCD Tecnologia cria software, automações e soluções de dados para empresas que querem crescer sem que a operação vire gargalo. Combinamos visão de negócio, design e engenharia para entregar tecnologia que dá espaço para o seu time crescer.</p>
+      <p class="muted big">Nossa sede fica em Porto Velho, Rondônia, e atendemos empresas de todo o Brasil, com projetos conduzidos de forma remota e encontros presenciais quando fazem diferença.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band green">
+    <div class="wrap">
+      <h2>Três disciplinas, um time.</h2>
+      <div class="pil">
+        {pilares.map(p => <div><h3>{p.t}</h3><p class="muted">{p.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="band" id="processo">
+    <div class="wrap">
+      <span class="kicker">Como fazemos</span>
+      <h2>O caminho de cada projeto.</h2>
+      <div class="track">
+        {processo.map((p, i) => (
+          <div class="stage" style={`--w:${(i + 1) * 25}%`}>
+            <div class="meter"><span></span></div>
+            <h3>{p.titulo}</h3>
+            <p class="muted">{p.texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="band ink">
+    <div class="wrap">
+      <h2>Vamos conversar sobre o seu próximo passo?</h2>
+      <a class="btn" href="contato.html">Falar com a CCD</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:end}
+  .big{font-size:19px}
+  .pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;margin-top:32px}
+  .pil div{border-top:2px solid rgba(255,255,255,.4);padding-top:20px}
+  .track{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin-top:36px}
+  .meter{height:8px;background:var(--line);border-radius:8px;margin-bottom:18px;overflow:hidden}
+  .meter span{display:block;height:100%;width:var(--w);background:var(--mark);border-radius:8px}
+</style>

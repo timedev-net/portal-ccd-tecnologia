@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import HubArt from '../components/HubArt.astro';
+import { solucoes, processo, contato } from '../data/site';
+---
+<Base title="Início" current="Início" description="Software sob medida, automações, IA, integrações e dados para empresas que querem crescer com tecnologia.">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <span class="kicker">Tecnologia que move negócios</span>
+        <h1>O próximo salto do seu negócio começa agora.</h1>
+        <p class="lead muted">Criamos produtos digitais, automações e estratégias de tecnologia que tiram o atrito da operação e abrem espaço para a sua empresa crescer.</p>
+        <div class="ctas">
+          <a class="btn" href="contato.html">Falar com um especialista</a>
+          <a class="btn ghost" href="solucoes.html">Ver soluções</a>
+        </div>
+        <p class="where muted">Sede em {contato.cidade}. {contato.atendimento}.</p>
+      </div>
+      <HubArt />
+    </div>
+  </section>
+
+  <section class="band green">
+    <div class="wrap">
+      <span class="kicker">Soluções</span>
+      <h2>Do primeiro sistema à operação inteira conectada.</h2>
+      <div class="sol">
+        {solucoes.map(s => (
+          <a class="sitem" href={`solucoes.html#${s.id}`}>
+            <h3>{s.titulo}</h3>
+            <p>{s.resumo}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <span class="kicker">Por que a CCD</span>
+        <h2>Visão de negócio, design e engenharia no mesmo time.</h2>
+      </div>
+      <div>
+        <p class="muted big">Não entregamos só código. Partimos do problema real da sua operação, desenhamos a solução com quem vai usá-la e cuidamos dela depois que entra no ar.</p>
+        <a class="btn ghost" href="sobre.html">Conheça a CCD</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band ink">
+    <div class="wrap">
+      <span class="kicker">Como fazemos</span>
+      <h2>Quatro etapas, um parceiro do começo ao fim.</h2>
+      <ol class="steps">
+        {processo.map((p, i) => (
+          <li><span class="n">{i + 1}</span><h3>{p.titulo}</h3><p class="muted">{p.texto}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap cta">
+      <h2>Qual processo você quer transformar?</h2>
+      <p class="muted">Conte o desafio. Respondemos com um diagnóstico inicial e um caminho possível.</p>
+      <div class="ctas">
+        <a class="btn" href="contato.html">Iniciar conversa</a>
+        <a class="btn ghost" href={contato.whatsapp}>WhatsApp {contato.telefone}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero{padding:clamp(40px,6vw,80px) 0}
+  .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+  .lead{font-size:19px}
+  .where{margin:24px 0 0;font-size:15px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .sol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.25);border-radius:20px;overflow:hidden;margin-top:36px}
+  .sitem{background:var(--green);padding:28px;text-decoration:none;transition:background .2s}
+  .sitem:hover{background:var(--noite)}
+  .sitem p{color:#cfe9db;margin:0;font-size:15.5px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:end}
+  .big{font-size:19px}
+  .steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;counter-reset:s}
+  .steps li{border-top:2px solid #24302b;padding-top:20px;position:relative}
+  .steps li:first-child{border-color:var(--circuito)}
+  .n{font-family:var(--head);font-size:44px;font-weight:700;color:var(--circuito);display:block;margin-bottom:8px;line-height:1}
+  .cta{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .cta .ctas{justify-content:center}
+  @media(max-width:820px){.hgrid{grid-template-columns:1fr}.hgrid :global(.hub){justify-self:center;max-width:440px}}
+</style>

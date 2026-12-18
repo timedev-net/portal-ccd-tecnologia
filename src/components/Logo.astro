@@ -1,0 +1,21 @@
+---
+// Logo CCD Tecnologia, direção "Salto": três módulos em degrau, o último em verde.
+// Arquivos vetoriais em public/marca/ (gerados com o texto convertido em curvas).
+import light from '../assets/logo-light.svg?raw';
+import dark from '../assets/logo-dark.svg?raw';
+const { variant = 'auto', height = 40 } = Astro.props;
+---
+{variant === 'dark'
+  ? <span class="logo" style={`height:${height}px`} set:html={dark} />
+  : variant === 'light'
+    ? <span class="logo" style={`height:${height}px`} set:html={light} />
+    : <span class="logo auto" style={`height:${height}px`}><span class="l" set:html={light} /><span class="d" set:html={dark} /></span>}
+<style>
+  .logo{display:inline-flex;align-items:center}
+  .logo :global(svg){height:100%;width:auto;display:block}
+  .auto span{height:100%}
+  .auto .d{display:none}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .auto .l{display:none}:root:not([data-theme=light]) .auto .d{display:block}}
+  :root[data-theme=dark] .auto .l{display:none}
+  :root[data-theme=dark] .auto .d{display:block}
+</style>

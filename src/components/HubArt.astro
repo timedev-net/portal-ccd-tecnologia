@@ -1,0 +1,42 @@
+---
+// Ilustração do hero: a CCD no centro conectando os sistemas do cliente.
+const nodes = [
+  { x: 80, y: 90, t: 'ERP' },
+  { x: 320, y: 70, t: 'WhatsApp' },
+  { x: 410, y: 230, t: 'App' },
+  { x: 330, y: 400, t: 'Painel BI' },
+  { x: 90, y: 390, t: 'Nuvem' },
+  { x: 72, y: 240, t: 'IA' },
+];
+const cx = 230, cy = 240;
+---
+<figure class="hub" aria-label="Diagrama: a CCD Tecnologia no centro, conectada a ERP, WhatsApp, app, painel de BI, nuvem e IA">
+  <svg viewBox="0 0 480 480" role="img">
+    <defs>
+      <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#3ddc84" opacity=".16"/></pattern>
+    </defs>
+    <rect width="480" height="480" fill="url(#dots)" />
+    <circle cx={cx} cy={cy} r="150" fill="none" stroke="#3ddc84" stroke-opacity=".2" />
+    <circle cx={cx} cy={cy} r="95" fill="none" stroke="#3ddc84" stroke-opacity=".2" />
+    {nodes.map((n, i) => (
+      <line x1={cx} y1={cy} x2={n.x} y2={n.y} class="flow" style={`animation-delay:${i * -0.35}s`} />
+    ))}
+    {nodes.map(n => (
+      <g>
+        <rect x={n.x - 52} y={n.y - 20} width="104" height="40" rx="20" fill="#f4f3ee" />
+        <text x={n.x} y={n.y + 5} text-anchor="middle">{n.t}</text>
+      </g>
+    ))}
+    <rect x={cx - 50} y={cy - 50} width="100" height="100" rx="24" fill="#16231e" stroke="#3ddc84" stroke-opacity=".5" />
+    <rect x={cx - 30} y={cy + 6} width="18" height="18" rx="4" fill="#f4f3ee" />
+    <rect x={cx - 11} y={cy - 11} width="18" height="18" rx="4" fill="#f4f3ee" />
+    <rect x={cx + 8} y={cy - 28} width="18" height="18" rx="4" fill="#3ddc84" />
+  </svg>
+</figure>
+<style>
+  .hub{margin:0;background:var(--noite);border-radius:28px;overflow:hidden;aspect-ratio:1;max-width:560px;width:100%;justify-self:end}
+  svg{display:block;width:100%;height:100%}
+  text{font:600 15px var(--body);fill:#0b1310}
+  .flow{stroke:#3ddc84;stroke-width:2;stroke-dasharray:4 8;animation:run 1.4s linear infinite;opacity:.85}
+  @keyframes run{to{stroke-dashoffset:-24}}
+</style>
