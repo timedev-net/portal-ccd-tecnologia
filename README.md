@@ -38,3 +38,7 @@ Logo: direção "Salto", três módulos em degrau com o último em verde.
 ## Contato
 
 O formulário de contato ainda não tem back-end: ele abre o e-mail do visitante com a mensagem pronta para contato@ccdtecnologia.com.
+
+## Documentação
+
+Artefatos do rebranding (proposta de marca, direções de logo, inventário do site atual, prévia do protótipo) ficam em [`docs/`](docs/README.md). A pasta não entra no build.
