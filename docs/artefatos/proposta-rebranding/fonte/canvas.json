@@ -1,0 +1,8 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-18T13:40:00Z"},"title":"Proposta de rebranding CCD Tecnologia","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":2400,"title":"1. Estratégia, cores e tipografia"},
+"Logo.dc.html":{"x":1520,"y":0,"w":1440,"h":1180,"title":"2. Direções de logotipo"},
+"Aplicacoes.dc.html":{"x":3040,"y":0,"w":1440,"h":1620,"title":"3. Exemplos aplicados"}},
+"order":["Main.dc.html","Logo.dc.html","Aplicacoes.dc.html"],
+"notes":{"t1":{"x":0,"y":-300,"text":"CCD Tecnologia — proposta de rebranding v1","kind":"title1","maxW":4480}},
+"designSystems":[]}
