@@ -16,12 +16,18 @@ const fullTitle = title === 'Início' ? 'CCD Tecnologia: tecnologia que move neg
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  <meta name="claude:search" content="Protótipo do novo site institucional da CCD Tecnologia, empresa de software, feito em Astro com uma identidade visual provisória. Tem páginas de início, soluções, sobre e contato, com fundo claro, faixas em verde escuro e quase preto e destaques em âmbar. É uma prévia de rebranding de site corporativo." />
+  <meta name="claude:search" content="Novo site institucional da CCD Tecnologia, empresa de software, feito em Astro. Tem páginas de início, soluções, sobre e contato, com fundo claro, faixas em verde escuro e quase preto e destaques em âmbar. É uma prévia de rebranding de site corporativo." />
   <meta name="description" content={description} />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    // Esconde o conteúdo animado até o GSAP preparar as animações (evita piscar).
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      setTimeout(function () { document.documentElement.classList.remove('motion'); }, 2500);
+    }
+  </script>
 </head>
 <body>
-  <div class="proto">Protótipo · identidade visual e textos provisórios para revisão</div>
   <header class="top">
     <div class="wrap bar">
       <a href="index.html" class="home" aria-label="CCD Tecnologia, início"><Logo height={44} /></a>
@@ -30,6 +36,7 @@ const fullTitle = title === 'Início' ? 'CCD Tecnologia: tecnologia que move neg
       </nav>
       <a class="btn sm" href="contato.html">Fale conosco</a>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
   <main><slot /></main>
   <footer class="foot">
@@ -52,6 +59,9 @@ const fullTitle = title === 'Início' ? 'CCD Tecnologia: tecnologia que move neg
     </div>
     <div class="wrap copy">© 2026 CCD Tecnologia · {contato.cidade}</div>
   </footer>
+  <script>
+    import '../scripts/motion';
+  </script>
 </body>
 </html>
 <style is:global>
@@ -87,8 +97,10 @@ const fullTitle = title === 'Início' ? 'CCD Tecnologia: tecnologia que move neg
   p{margin:0 0 1em;max-width:62ch}
   .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
   .muted{color:var(--muted)}
-  .proto{background:var(--ambar);color:var(--noite);text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
-  .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+  .top.scrolled{box-shadow:0 6px 24px -12px rgba(11,19,16,.35)}
+  .progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ambar);transform:scaleX(0);transform-origin:left center;pointer-events:none}
+  .motion main{visibility:hidden}
   .bar{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
   .home{text-decoration:none}
   .top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
